@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visualizador 3D Interativo</title>
-    <!-- Motor do Google -->
+    <title>Visualizador 3D - Artefacto</title>
+    <!-- Motor 3D do Google -->
     <script type="module" src="https://ajax.googleapis.com"></script>
 </head>
 <body style="margin: 0; background-color: #000; overflow: hidden;">
@@ -20,15 +20,16 @@
     </model-viewer>
 
     <script>
-        // Este script pega o nome do arquivo após o "?model=" no link
+        // Este script lê o que vem depois de "?model=" no link
         const urlParams = new URLSearchParams(window.location.search);
         const modelFile = urlParams.get('model');
         
         if (modelFile) {
+            // Se houver um modelo no link, ele tenta carregar
             document.getElementById('viewer').src = modelFile;
         } else {
-            // Se você abrir o link sem nada, ele tenta carregar um padrão ou avisa
-            document.body.innerHTML = "<h2 style='color:white; text-align:center; padding-top:20vh;'>Por favor, use o link com: ?model=nome_do_arquivo.glb</h2>";
+            // Mensagem de erro caso o link esteja incompleto
+            document.body.innerHTML = "<h2 style='color:white; text-align:center; padding-top:20vh; font-family:sans-serif;'>Modelo não encontrado.<br>Use o link: ?model=nome_do_arquivo.glb</h2>";
         }
     </script>
 </body>
